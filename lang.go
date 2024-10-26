@@ -5,6 +5,7 @@ type Lang int
 
 // Aka ...
 const (
+	XXX Lang = -1 // No language detected
 	Afr Lang = iota
 	Aka
 	Amh
@@ -14,6 +15,7 @@ const (
 	Ben
 	Bho
 	Bul
+	Cat
 	Ceb
 	Ces
 	Cmn
@@ -94,6 +96,7 @@ const (
 // CodeToLang gets enum by ISO 639-3 code as a string.
 func CodeToLang(code string) Lang {
 	lang := map[string]Lang{
+		"xxx": XXX,
 		"afr": Afr,
 		"aka": Aka,
 		"amh": Amh,
@@ -103,6 +106,7 @@ func CodeToLang(code string) Lang {
 		"ben": Ben,
 		"bho": Bho,
 		"bul": Bul,
+		"cat": Cat,
 		"ceb": Ceb,
 		"ces": Ces,
 		"cmn": Cmn,
@@ -198,6 +202,7 @@ func (lang Lang) Iso6391() string {
 // compatibility. Please use `Lang.Iso6391()` instead.
 func LangToStringShort(lang Lang) string {
 	langMap := map[Lang]string{
+		XXX: "xx",
 		Afr: "af",
 		Aka: "ak",
 		Amh: "am",
@@ -207,6 +212,7 @@ func LangToStringShort(lang Lang) string {
 		Ben: "bn",
 		Bho: "bh",
 		Bul: "bg",
+		Cat: "ca",
 		Ceb: "", // No iso 639-1 code
 		Ces: "cs",
 		Cmn: "zh", // No iso 639-1, but http://www.loc.gov/standards/iso639-2/faq.html#24
@@ -253,7 +259,7 @@ func LangToStringShort(lang Lang) string {
 		Ori: "or",
 		Orm: "om",
 		Pan: "pa",
-		Pes: "", // No iso639-1
+		Pes: "fa",
 		Pol: "pl",
 		Por: "pt",
 		Ron: "ro",
@@ -301,6 +307,7 @@ func (lang Lang) Iso6393() string {
 // compatibility. Please use `Lang.Iso6393()` instead.
 func LangToString(lang Lang) string {
 	langMap := map[Lang]string{
+		XXX: "xxx",
 		Afr: "afr",
 		Aka: "aka",
 		Amh: "amh",
@@ -310,6 +317,7 @@ func LangToString(lang Lang) string {
 		Ben: "ben",
 		Bho: "bho",
 		Bul: "bul",
+		Cat: "cat",
 		Ceb: "ceb",
 		Ces: "ces",
 		Cmn: "cmn",
@@ -405,6 +413,7 @@ func (lang Lang) String() string {
 
 // Langs represents a map of Lang to language name.
 var Langs = map[Lang]string{
+	XXX: "no language detected",
 	Afr: "Afrikaans",
 	Aka: "Akan",
 	Amh: "Amharic",
@@ -414,6 +423,7 @@ var Langs = map[Lang]string{
 	Ben: "Bengali",
 	Bho: "Bhojpuri",
 	Bul: "Bulgarian",
+	Cat: "Catalan",
 	Ceb: "Cebuano",
 	Ces: "Czech",
 	Cmn: "Mandarin",
@@ -497,6 +507,7 @@ type langProfileList map[Lang][]string
 //LatinLangs ...
 var latinLangs = langProfileList{
 	Spa: []string{" de", "os ", "de ", " la", "la ", " y ", " a ", "es ", "ón ", "ión", "rec", "ere", "der", " co", "e l", "el ", "en ", "ien", "cho", "ent", "ech", "ció", "aci", "o a", "a p", " el", "a l", "al ", "as ", "e d", " en", "na ", "ona", "s d", "da ", "nte", " to", "ad ", "ene", "con", " pr", " su", "tod", " se", "ho ", "los", " pe", "per", "ers", " lo", "o d", " ti", "cia", "n d", "cio", " es", "ida", "res", "a t", "tie", "ion", "rso", "te ", "do ", " in", "son", " re", " li", "to ", "dad", "tad", "e s", "est", "pro", "que", "men", " po", "a e", "oda", "nci", " qu", " un", "ue ", "ne ", "n e", "s y", "lib", "su ", " na", "s e", "nac", "ia ", "e e", "tra", " pa", "or ", "ado", "a d", "nes", "ra ", "se ", "ual", "a c", "er ", "por", "com", "nal", "rta", "a s", "ber", " o ", "one", "s p", "dos", "rá ", "sta", "les", "des", "ibe", "ser", "era", "ar ", "ert", "ter", " di", "ale", "l d", "nto", "hos", "del", "ica", "a a", "s n", "n c", "oci", "imi", "io ", "o e", "re ", "y l", "e c", "ant", "cci", " as", "las", "par", "ame", " cu", "ici", "ara", "enc", "s t", "ndi", " so", "o s", "mie", "tos", "una", "bre", "dic", "cla", "s l", "e a", "l p", "pre", "ntr", "o t", "ial", "y a", "nid", "n p", "a y", "man", "omo", "so ", "n l", " al", "ali", "s a", "no ", " ig", "s s", "e p", "nta", "uma", "ten", "gua", "ade", "y e", "soc", "mo ", " fu", "igu", "o p", "n t", "hum", "d d", "ran", "ria", "y d", "ada", "tiv", "l e", "cas", " ca", "vid", "l t", "s c", "ido", "das", "dis", "s i", " hu", "s o", "nad", "fun", " ma", "rac", "nda", "eli", "sar", "und", " ac", "uni", "mbr", "a u", "die", "e i", "qui", "a i", " ha", "lar", " tr", "odo", "ca ", "tic", "o y", "cti", "lid", "ori", "ndo", "ari", " me", "ta ", "ind", "esa", "cua", "un ", "ier", "tal", "esp", "seg", "ele", "ons", "ito", "ont", "iva", "s h", "d y", "nos", "ist", "rse", " le", "cie", "ide", "edi", "ecc", "ios", "l m", "r e", "med", "tor", "sti", "n a", "rim", "uie", "ple", "tri", "ibr", "sus", "lo ", "ect", "pen", "y c", "an ", "e h", "n s", "ern", "tar", "l y", "egu", "gur", "ura", "int", "ond", "mat", "l r", "r a", "isf", "ote"},
+	Cat: []string{" de", "de ", "es ", "el ", "la ", " el", " co", " la", " es", "s d", " a ", " i ", "del", "que", "a d", " se", "ent", "ls ", "at ", " ca", "er ", "e l", " qu", " pr", "nt ", " pe", " al", "ue ", " un", " l ", "les", "ell", "en ", "per", "al ", "t d", "na ", "s c", "els", "ia ", "és ", "a c", " re", "est", " va", "va ", "a p", "ns ", " d ", "ran", "ts ", " en", "res", "s p", "s a", "e d", "re ", "a l", "nat", "ar ", "a e", "era", "ra ", "esp", "col", "men", "con", " di", " le", "amb", "rat", "des", "ió ", "ons", "l p", "rs ", "una", "e s", "s s", "cie", "ció", "rre", "lla", "nci", "a a", "cia", "tel", "is ", " pa", "da ", " tr", "com", " am", "ter", " no", "ca ", " ma", "ant", "ser", "pen", "aci", "ere", "e e", "a s", "lle", "ler", "ena", "sta", "s e", "pre", "tat", " ra", "l c", " és", "e m", "ste", "ta ", "mb ", "par", "e c", "ues", "r d", "arr", "ica", "rel", "cas", "èci", "le ", " fo", "rer", "ada", "a r", "ll ", "a m", "pèc", "s i", "l r", "spè", "tpe", "e v", "esc", "un ", "atp", "tre", "sid", " gr", "ie ", "l a", "n e", " po", "an ", "ast", "eix", "cal", "a v", "esi", "r e", " ar", "om ", "ènc", "ble", "pro", " na", " so", "car", "tra", "a i", "r l", "més", " in", "ir ", "t a", "ies", "ren", " vi", "i e", "lar", "any", "obl", "ion", "t e", "sa ", "ita", " mé", " ll", "l e", "l m", " ve", "gra", "oll", "or ", "ist", "err", "ix ", "l d", " sa", "ale", "pri", "se ", "cio", " an", "s t", "fer", "ria", "ers", "eri", "nts", "rep", "ats", "i l", " do", " to", "l s", " mo", "lic", "a t", " ha", "sca", "bre", "d a", "a f", " mi", "ala", "ide", "als", "ara", "art", " m ", "ver", "fra", " ac", "n a", "ora", "den", "ntr", "tar", "e n", "att", " ta", "ame", "ass", "str", "tro", "ol ", "fic", "tte", "ura", "ó d", "s u", "rma", "nse", "a q", "l l", "ici", "bli", " me", "cap", "ime", " aq", "enc", "aqu", "act", "ap ", "ali", "ins", "mar", "dis", "alt", "oti", "e a", "orm", "nom", "ans", "eu ", " ho", " hi", "dob", "ves", "ega", "t i", "l é", "e f", "tot", "s m", "ect", "ri ", "lls", " my", "rob", "tes", "man", "i c", "mbr", "yot", " fe", "t p", "pla", "ila", "i p", " du"},
 	Eng: []string{" th", "the", " an", "he ", "nd ", "and", "ion", " of", "of ", "tio", " to", "to ", "on ", " in", "al ", "ati", "igh", "ght", "rig", " ri", "or ", "ent", "as ", "ed ", "is ", "ll ", "in ", " be", "e r", "ne ", "one", "ver", "all", "s t", "eve", "t t", " fr", "s a", " ha", " re", "ty ", "ery", " or", "d t", " pr", "ht ", " co", " ev", "e h", "e a", "ng ", "ts ", "his", "ing", "be ", "yon", " sh", "ce ", "ree", "fre", "ryo", "n t", "her", "men", "nat", "sha", "pro", "nal", "y a", "has", "es ", "for", " hi", "hal", "f t", "n a", "n o", "nt ", " pe", "s o", " fo", "d i", "nce", "er ", "ons", "res", "e s", "ect", "ity", "ly ", "l b", "ry ", "e e", "ers", "e i", "an ", "e o", " de", "cti", "dom", "edo", "eed", "hts", "ter", "ona", "re ", " no", " wh", " a ", " un", "d f", " as", "ny ", "l a", "e p", "ere", " en", " na", " wi", "nit", "nte", "d a", "any", "ted", " di", "ns ", "sta", "th ", "per", "ith", "e t", "st ", "e c", "y t", "om ", "soc", " ar", "ch ", "t o", "d o", "nti", "s e", "equ", "ve ", "oci", "man", " fu", "ote", "oth", "ess", " al", " ac", "wit", "ial", " ma", "uni", " se", "rea", " so", " on", "lit", "int", "r t", "y o", "enc", "thi", "ual", "t a", " eq", "tat", "qua", "ive", " st", "ali", "e w", "l o", "are", "f h", "con", "te ", "led", " is", "und", "cia", "e f", "le ", " la", "y i", "uma", "by ", " by", "hum", "f a", "ic ", " hu", "ave", "ge ", "r a", " wo", "o a", "ms ", "com", " me", "eas", "s d", "tec", " li", "n e", "en ", "rat", "tit", "ple", "whe", "ate", "o t", "s r", "t f", "rot", " ch", "cie", "dis", "age", "ary", "o o", "anc", "eli", "no ", " fa", " su", "son", "inc", "at ", "nda", "hou", "wor", "t i", "nde", "rom", "oms", " ot", "g t", "eme", "tle", "iti", "gni", "s w", "itl", "duc", "d w", "whi", "act", "hic", "aw ", "law", " he", "ich", "min", "imi", "ort", "o s", "se ", "e b", "ntr", "tra", "edu", "oun", "tan", "e d", "nst", "l p", "d n", "ld ", "nta", "s i", "ble", "n p", " pu", "n s", " at", "ily", "rth", "tho", "ful", "ssi", "der", "o e", "cat", "uca", "unt", "ien", " ed", "o p", "h a", "era", "ind", "pen", "sec", "n w", "omm", "r s"},
 	Por: []string{"os ", "de ", " de", " a ", " e ", "o d", "to ", "ão ", " di", "ent", "da ", "ito", "em ", " co", "eit", "as ", "dir", "es ", "ire", "rei", " se", "ção", "ade", "a p", "dad", "e d", "s d", "men", "nte", "do ", "s e", " pr", " pe", "dos", " to", " da", "a a", "o e", " o ", "o a", "ess", "con", "tod", "que", " qu", "te ", "e a", " do", "al ", "res", "ida", "m d", " in", " ou", "er ", "sso", " na", " re", " po", "a s", " li", "uma", "cia", "ar ", "pro", "e e", "a d", " te", "açã", "a t", " es", " su", "ou ", "ue ", "s p", "tos", "a e", "des", "ra ", "com", "no ", "ame", "ia ", "e p", "tem", "nto", " pa", "is ", "est", "tra", "ões", "na ", "s o", "oda", "das", "ser", "soa", "s n", "pes", "o p", "s a", "o s", "e o", " em", " as", " à ", "o o", "ais", "ber", "ado", "oa ", "o t", "e s", "man", "sua", "ua ", " no", " os", "a c", "ter", "çõe", "erd", "lib", "rda", "s s", "nci", "ibe", "e n", "ica", "odo", "so ", "nal", "ntr", "s t", "hum", "ura", " ao", "ona", "ual", " so", "or ", "ma ", "sta", "o c", "a n", "pre", "ara", "era", "ons", "e t", "r a", "par", "o à", " hu", "ind", "por", "cio", "ria", "m a", "s c", " um", "a l", "gua", "ran", " en", "ndi", "o i", "e c", "raç", "ion", "nid", "aci", "ano", "soc", "e r", "oci", " ac", "und", "sen", "nos", "nsi", "rec", "ime", "ali", "int", "um ", "per", "nac", " al", "m o", "r p", " fu", "ndo", "ont", "açõ", " ig", "igu", "fun", "nta", " ma", "uni", "cçã", "ere", " ex", "a i", " me", "ese", "rio", "l d", "a o", "s h", "pel", "ada", "pri", "ide", "am ", "m p", "pod", "s f", "ém ", "a f", "io ", "ode", "ca ", "ita", "lid", "tiv", "e f", "vid", "r e", "esp", "nda", "omo", "e l", "naç", "o r", "ant", "a q", "tad", "lic", "iva", " fa", "ver", "s l", "ial", "cla", "ngu", "ing", " ca", "mo ", "der", " vi", "eli", "ist", "ta ", "se ", "ati", "ios", "ido", "r o", "eci", "dis", " un", "e i", "r d", "ecç", "o q", "s i", "qua", "ênc", "a m", "seu", "sti", "nin", "uer", "rar", "cas", "aos", "ens", "gué", "ias", "sid", "uém", "tur", "dam", "sse", "ao ", "ela", "l e", "for", "tec", "ote", " pl", "ena", " tr", "m c", "tro", " ni", "ico", "rot"},
 	Ind: []string{"an ", "ang", " da", "ng ", " pe", "ak ", " ke", " me", "ata", " se", "dan", "kan", " di", " be", "hak", "ber", "per", "ran", "nga", "yan", "eng", " ya", " ha", "asa", "gan", "men", "ara", "nya", "n p", "n d", "n k", "a d", "tan", " at", "at ", "ora", "ala", "san", " ba", "ap ", "erh", "n b", "rha", "ya ", " ma", "g b", "a s", "pen", "eba", "as ", "aan", "uk ", "ntu", " or", "eti", "tas", "aka", "tia", "ban", "set", " un", "n s", "ter", "n y", " te", "k m", "tuk", "bas", "iap", "lam", "beb", "am ", " de", "k a", "keb", "n m", "i d", "unt", "ama", "dal", "ah ", "ika", "dak", "ebe", "p o", "sa ", "pun", "mem", "n h", "end", "den", "ra ", "ela", "ri ", "nda", " sa", "di ", "ma ", "a m", "n t", "k d", "n a", "ngg", "tau", "man", "gar", "eri", "asi", " ti", "un ", "al ", "ada", "um ", "a p", "lak", "ari", "au ", " ne", "neg", "a b", "ngs", "ta ", "ole", "leh", "ert", "ers", "ida", "k h", "ana", "gsa", "dar", "uka", "tid", "bat", "sia", "era", "eh ", "dap", "ila", "dil", "h d", "atu", "sam", "ia ", "i m", " in", "lan", "aha", "uan", "tu ", "ai ", "t d", "a a", "g d", "har", "sem", "na ", "apa", "ser", "ena", "kat", "uat", "erb", "erl", "mas", "rta", "ega", "ung", "nan", "emp", "n u", "kum", "l d", "g s", " hu", "ka ", "ent", "pat", "mba", "aga", "nta", "adi", " su", "eni", "uku", "n i", "huk", "ind", "ar ", "rga", "i s", "aku", "ndi", "sua", "ni ", "rus", "han", "si ", "car", "nny", " la", "in ", "u d", "ik ", "ua ", "lah", "rik", "usi", "emb", "ann", "mer", "ian", "gga", "lai", "min", "a u", "lua", "ema", "emu", "arg", "dun", "dip", "a t", "mat", "aya", "rbu", "aru", "erk", "rka", "ini", "eka", "a k", "rak", "kes", "yat", "iba", "nas", "rma", "ern", "ese", "s p", "nus", " pu", "anu", "ina", " ta", "mel", "mua", "kel", "k s", "us ", "ndu", "nak", "da ", "sya", "das", "pem", "lin", "ut ", "yar", "ami", "upu", "seo", "aik", "eor", "iny", "aup", "tak", "ipe", "ing", "tin", " an", "dik", "uar", "ili", "g t", "rse", "sar", "ant", "g p", "a n", "aks", "ain", " ja", "t p", " um", "g m", "dir", "ksa", "umu", "kep", "mum", "i k", "eca", "rat", "m p", "h p", "aba", "ses", "m m"},

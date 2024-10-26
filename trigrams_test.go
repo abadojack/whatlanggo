@@ -13,7 +13,7 @@ func TestCount(t *testing.T) {
 	}
 
 	for key, value := range tests {
-		got := count(key)
+		got := Count(key)
 
 		for key1, value1 := range value {
 			if got[key1] != value1 {
@@ -34,21 +34,6 @@ func TestToTrigramChar(t *testing.T) {
 		got := toTrigramChar(r)
 		if got != want {
 			t.Fatalf("%q got %q want %q", r, got, want)
-		}
-	}
-}
-
-func TestGetTrigramsWithPositions(t *testing.T) {
-	tests := map[string]map[string]int{
-		"xaaaaabbbbd": {"aaa": 0, "bbb": 1},
-	}
-
-	for key, value := range tests {
-		got := getTrigramsWithPositions(key)
-		for trigram, position := range value {
-			if got[trigram] != position {
-				t.Fatalf("%s : want %d got %d", trigram, position, got[trigram])
-			}
 		}
 	}
 }

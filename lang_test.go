@@ -13,6 +13,7 @@ func TestCodeToLang(t *testing.T) {
 		"ben": Ben,
 		"bho": Bho,
 		"bul": Bul,
+		"cat": Cat,
 		"ceb": Ceb,
 		"ces": Ces,
 		"cmn": Cmn,
@@ -110,6 +111,7 @@ func TestLangToString(t *testing.T) {
 		Ben: "ben",
 		Bho: "bho",
 		Bul: "bul",
+		Cat: "cat",
 		Ceb: "ceb",
 		Ces: "ces",
 		Cmn: "cmn",
@@ -185,7 +187,7 @@ func TestLangToString(t *testing.T) {
 		Ydd: "ydd",
 		Yor: "yor",
 		Zul: "zul",
-		-1:  "",
+		-1:  "xxx",
 	}
 
 	for lang, codeStr := range tests {
@@ -207,6 +209,7 @@ func TestLangToStringShort(t *testing.T) {
 		Ben: "bn",
 		Bho: "bh",
 		Bul: "bg",
+		Cat: "ca",
 		Ceb: "",
 		Ces: "cs",
 		Cmn: "zh",
@@ -253,7 +256,7 @@ func TestLangToStringShort(t *testing.T) {
 		Ori: "or",
 		Orm: "om",
 		Pan: "pa",
-		Pes: "",
+		Pes: "fa",
 		Pol: "pl",
 		Por: "pt",
 		Ron: "ro",
@@ -282,7 +285,7 @@ func TestLangToStringShort(t *testing.T) {
 		Ydd: "",
 		Yor: "yo",
 		Zul: "zu",
-		-1:  "",
+		-1:  "xx",
 	}
 
 	for lang, codeStr := range tests {
