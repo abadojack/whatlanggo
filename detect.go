@@ -54,42 +54,54 @@ func detectLangBaseOnScript(text string, options Options, script *unicode.RangeT
 	case unicode.Arabic:
 		return detectLangInProfiles(text, options, arabicLangs)
 	case unicode.Han:
-		return Cmn, 1
+		return filterLangByOptions(Cmn, options)
 	case unicode.Bengali:
-		return Ben, 1
+		return filterLangByOptions(Ben, options)
 	case unicode.Hangul:
-		return Kor, 1
+		return filterLangByOptions(Kor, options)
 	case unicode.Georgian:
-		return Kat, 1
+		return filterLangByOptions(Kat, options)
 	case unicode.Greek:
-		return Ell, 1
+		return filterLangByOptions(Ell, options)
 	case unicode.Kannada:
-		return Kan, 1
+		return filterLangByOptions(Kan, options)
 	case unicode.Tamil:
-		return Tam, 1
+		return filterLangByOptions(Tam, options)
 	case unicode.Thai:
-		return Tha, 1
+		return filterLangByOptions(Tha, options)
 	case unicode.Gujarati:
-		return Guj, 1
+		return filterLangByOptions(Guj, options)
 	case unicode.Gurmukhi:
-		return Pan, 1
+		return filterLangByOptions(Pan, options)
 	case unicode.Telugu:
-		return Tel, 1
+		return filterLangByOptions(Tel, options)
 	case unicode.Malayalam:
-		return Mal, 1
+		return filterLangByOptions(Mal, options)
 	case unicode.Oriya:
-		return Ori, 1
+		return filterLangByOptions(Ori, options)
 	case unicode.Myanmar:
-		return Mya, 1
+		return filterLangByOptions(Mya, options)
 	case unicode.Sinhala:
-		return Sin, 1
+		return filterLangByOptions(Sin, options)
 	case unicode.Khmer:
-		return Khm, 1
+		return filterLangByOptions(Khm, options)
 	case _HiraganaKatakana:
-		return Jpn, 1
+		return filterLangByOptions(Jpn, options)
 	default:
 		return -1, 0
 	}
+}
+
+// filterLangByOptions checks a detected language against blacklist/whitelist options.
+// Returns the language with confidence 1 if allowed, or (-1, 0) if filtered out.
+func filterLangByOptions(lang Lang, options Options) (Lang, float64) {
+	if len(options.Whitelist) > 0 && !options.Whitelist[lang] {
+		return -1, 0
+	}
+	if options.Blacklist[lang] {
+		return -1, 0
+	}
+	return lang, 1
 }
 
 type langDistance struct {
