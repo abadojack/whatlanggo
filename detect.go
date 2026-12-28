@@ -173,12 +173,14 @@ func calculateConfidence(langDistances []langDistance, trigrams map[string]int) 
 }
 
 func calculateDistance(langTrigrams []string, textTrigrams map[string]int) int {
-	var dist, totalDist int
+	var totalDist int
 	for i, trigram := range langTrigrams {
+		dist := maxTrigramDistance
 		if n, ok := textTrigrams[trigram]; ok {
-			dist = abs(n - i)
-		} else {
-			dist = maxTrigramDistance
+			// A low-ranked match should cost no more than a missing trigram.
+			if delta := abs(n - i); delta < dist {
+				dist = delta
+			}
 		}
 		totalDist += dist
 	}
