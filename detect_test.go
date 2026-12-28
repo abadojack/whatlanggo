@@ -192,3 +192,25 @@ func TestWithMultipleExamples(t *testing.T) {
 		}
 	}
 }
+
+func TestConfidenceWithManyTrigrams(t *testing.T) {
+	// All two-letter words produce many more trigrams than a language profile.
+	var text []rune
+	for a := 'a'; a <= 'z'; a++ {
+		for b := 'a'; b <= 'z'; b++ {
+			text = append(text, a, b, ' ')
+		}
+	}
+	info := Detect(string(text))
+	if !(info.Confidence >= 0 && info.Confidence <= 1) {
+		t.Errorf("confidence outside [0, 1]: %v", info.Confidence)
+	}
+}
+
+func TestDistanceForLowRankedTrigram(t *testing.T) {
+	profile := []string{"the"}
+	text := map[string]int{"the": maxTrigramDistance + 1}
+	if got := calculateDistance(profile, text); got != maxTrigramDistance {
+		t.Errorf("got distance %d, want %d", got, maxTrigramDistance)
+	}
+}
